@@ -62,6 +62,28 @@ Each line = action + what + tools + purpose or result.
 - Give a level for each: Arabe (langue maternelle), Français (B2), Anglais (B2).
 - Add the certificate if there is one (TOEIC, IELTS, DELF).
 
+## Recruiter review (run before delivering)
+
+- **6-second test:** the top third shows the target role, level, school, start date and key tools.
+- **Proof:** each tool that matters for the target appears in a project or internship, not only in the
+  skills list. If not, ask where it was used, or move it down.
+- **No double counting:** an internship deliverable listed again as a project. Ask, then merge.
+- **Role is clear:** team projects say what the student did.
+- **Focus:** stacks unrelated to the target are one short line at most.
+- **Interview-proof:** every claim and every "notions" can be explained for two minutes.
+- **Consistency:** one language, one date format, same sentence style, no full stops on some bullets only.
+- **Reachable:** professional email, working links, phone with +216.
+
+## English version
+
+Adapt, don't translate word for word. Keep product names. Write "end-of-studies internship (PFE)" once.
+Give the same facts as the French version, nothing more.
+
+## Per offer
+
+Keep one master `cv.json`; copy it for an important offer, reorder projects and skills, and use the
+offer's wording only where it is true.
+
 ## Common problems to look for
 
 - Two pages for a student

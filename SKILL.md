@@ -45,6 +45,16 @@ write the line without one. A skill named in the offer but absent from the CV: a
 - Order projects and skill groups by relevance to the target.
 - Write the profile line: level + field + internship sought + duration + start date.
 
+## Step 4b – Links
+
+Ask for LinkedIn, GitHub, portfolio (or Behance) and public project or demo links.
+
+- Open each one before using it (`curl -s -o /dev/null -w "%{http_code}" URL`). LinkedIn answers 999 to
+  scripts: that is not a broken link. Never guess a URL.
+- Header: LinkedIn, plus GitHub/portfolio. Project link: the entry's `url` field, public pages only.
+- Look at what a recruiter will find on the GitHub. If nothing there supports the target, say so and
+  tell the student which project to publish (README, screenshots) and pin.
+
 ## Step 5 – Build the PDF
 
 Write the content to `cv.json` (format below), then run, with the path to this skill's folder:
@@ -59,26 +69,37 @@ Needs `pip install reportlab`. Never overwrite the student's original file.
 {
   "lang": "fr",
   "name": "Prénom Nom",
-  "headline": "Élève ingénieur en informatique | Business Intelligence",
-  "contact": ["Tunis, Tunisie", "+216 00 000 000", "prenom.nom@gmail.com", "github.com/pseudo"],
-  "profile": "Élève ingénieur en 5ème année à la recherche d'un PFE de 6 mois en BI à partir de février 2027.",
+  "headline": "Élève ingénieur en 5ème année | Business Intelligence",
+  "contact": ["Tunis, Tunisie", "+216 00 000 000", "prenom.nom@gmail.com", "linkedin.com/in/pseudo", "github.com/pseudo"],
+  "profile": "À la recherche d'un PFE de 6 mois en BI à partir de février 2027.",
   "sections": [
     {"title": "Formation", "entries": [
-      {"title": "École", "right": "2023 – Présent", "subtitle": "Diplôme, option", "bullets": []}
+      {"title": "École", "location": "Tunis, Tunisie", "subtitle": "Diplôme, option", "dates": "2023 – Présent"}
+    ]},
+    {"title": "Projets", "entries": [
+      {"title": "Nom – description courte", "tech": "SSIS, Power BI", "url": "github.com/pseudo/projet",
+       "bullets": ["Ce qui a été fait, sur quoi, et pourquoi"]}
     ]},
     {"title": "Compétences", "lines": [["BI", "Power BI, DAX, SSIS"]]}
   ]
 }
 ```
 
-Sections print in the order given. A section has `entries`, `lines` (label, text), or both.
-Text is plain text: no HTML or Markdown. No arrows, icons, emoji or ★ bullets copied from the old CV:
-the built-in font cannot draw them.
+Sections print in the order given. A section has `entries`, `lines` (label, text), or both. An empty label `""` prints the text alone (e.g. Languages).
+Entry fields: `title` (required), `tech`, `url`, `location`, `subtitle`, `dates`, `bullets`. Leave out
+what you don't have. Text is plain text: no HTML or Markdown, no arrows, icons, emoji or ★ copied from
+the old CV (the script refuses characters the font cannot draw).
+
+The design is fixed: serif font, centred header, blue section titles with a rule, dates on the right.
+The script spreads or tightens the spacing to fit one page; it never shrinks the font.
 
 ## Step 6 – Check and deliver
 
-- The script prints the page count. If it is 2 or more, cut the least relevant content and rebuild.
-  Don't shrink the font.
+- The script prints how full the page is. If it says 2 pages, cut the least relevant content.
+  Under 85% filled, bring back a relevant project or add a bullet from facts the student gave. Never pad.
+- Open the PDF and look at it: no title wrapping badly, no one-word last line, links clickable.
+- Run the recruiter review in `references/rules.md` and tell the student what still fails.
+- Name the file `CV_Prenom_Nom_<FR|EN>.pdf`.
 - Extract the PDF text again and check names, accents, dates and links.
 - Compare every claim in the new CV with the old one plus the student's answers. Remove anything else.
 - Give the student: the PDF path, what changed, and what would make it stronger if they have it.
