@@ -85,18 +85,21 @@ Needs `pip install reportlab`. Never overwrite the student's original file.
 }
 ```
 
+`profile` prints under its own title (Profil / Profile): don't add it to `sections` too.
 Sections print in the order given. A section has `entries`, `lines` (label, text), or both. An empty label `""` prints the text alone (e.g. Languages).
 Entry fields: `title` (required), `tech`, `url`, `location`, `subtitle`, `dates`, `bullets`. Leave out
 what you don't have. Text is plain text: no HTML or Markdown, no arrows, icons, emoji or ★ copied from
 the old CV (the script refuses characters the font cannot draw).
 
 The design is fixed: serif font, centred header, blue section titles with a rule, dates on the right.
-The script spreads or tightens the spacing to fit one page; it never shrinks the font.
+`tech` prints on its own line under the title. The script spreads or tightens the spacing to fit one page; it never shrinks the font.
 
 ## Step 6 – Check and deliver
 
-- The script prints how full the page is. If it says 2 pages, cut the least relevant content.
-  Under 85% filled, bring back a relevant project or add a bullet from facts the student gave. Never pad.
+- **Layout check, required.** Don't deliver until the script says `LAYOUT: OK` for every version.
+  - 2 pages or `CRAMPED`: cut or shorten the least relevant content.
+  - `TOO EMPTY`: bring back a relevant project or add a bullet from facts the student gave. Never pad;
+    if there is nothing true left to add, say so to the student.
 - Open the PDF and look at it: no title wrapping badly, no one-word last line, links clickable.
 - Run the recruiter review in `references/rules.md` and tell the student what still fails.
 - Name the file `CV_Prenom_Nom_<FR|EN>.pdf`.

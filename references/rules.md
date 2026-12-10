@@ -5,7 +5,7 @@ These are sensible defaults. If the offer or the student's school asks for somet
 ## Structure (one page, one column)
 
 1. Name, headline, contact
-2. Profile: 1–2 lines stating the internship sought, duration and start date
+2. Profil / Profile (titled section, added by the script): 1–2 lines stating the internship sought, duration and start date
 3. Formation
 4. Expérience professionnelle (internships, jobs, freelance); omit if empty
 5. Projets (academic and personal); goes above Expérience if it is much stronger
@@ -16,8 +16,8 @@ These are sensible defaults. If the offer or the student's school asks for somet
 
 Newest first inside each section. Drop empty sections.
 
-French titles: Formation, Expérience professionnelle, Projets, Compétences, Certifications,
-Vie associative, Langues. English: Education, Experience, Projects, Skills, Certifications,
+French titles: Profil, Formation, Expérience professionnelle, Projets, Compétences, Certifications,
+Vie associative, Langues. English: Profile, Education, Experience, Projects, Skills, Certifications,
 Activities, Languages.
 
 ## Header

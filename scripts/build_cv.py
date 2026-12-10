@@ -30,7 +30,6 @@ def styles(scale):
         "name": ParagraphStyle("name", body, fontName="Times-Bold", fontSize=22, leading=26, alignment=1),
         "headline": ParagraphStyle("headline", body, fontSize=11, textColor=GRAY, alignment=1),
         "contact": ParagraphStyle("contact", body, fontSize=10, alignment=1, spaceBefore=2),
-        "profile": ParagraphStyle("profile", body, spaceBefore=6 * scale),
         "head": ParagraphStyle("head", body, fontName="Times-Bold", fontSize=12.5, leading=15,
                                textColor=ACCENT, spaceBefore=7 * scale),
         "right": ParagraphStyle("right", body, fontName="Times-Italic", fontSize=10, alignment=2),
@@ -77,11 +76,11 @@ def entry(e, st):
     if unknown:
         sys.exit(f"Unknown entry field(s) {sorted(unknown)}. Allowed: {sorted(ENTRY_KEYS)}")
     title = f"<b>{escape(e['title'])}</b>"
-    if e.get("tech"):
-        title += f" – <i>{escape(e['tech'])}</i>"
     if e.get("url"):
         title += f"  |  {href(e['url'])}"
     flow = [two_columns(title, e.get("location", ""), st)]
+    if e.get("tech"):
+        flow.append(Paragraph(f"<i>{escape(e['tech'])}</i>", st["body"]))
     if e.get("subtitle") or e.get("dates"):
         flow.append(two_columns(f"<i>{escape(e.get('subtitle', ''))}</i>", e.get("dates", ""), st))
     return flow + [Paragraph(escape(b), st["bullet"], bulletText="•") for b in e.get("bullets", [])]
@@ -93,12 +92,18 @@ def story(cv, scale):
     if cv.get("headline"):
         flow.append(Paragraph(escape(cv["headline"]), st["headline"]))
     flow.append(Paragraph(contact_rows(cv["contact"]), st["contact"]))
-    if cv.get("profile"):
-        flow.append(Paragraph(escape(cv["profile"]), st["profile"]))
-    colon = " :" if cv.get("lang", "fr") == "fr" else ":"
-    for s in cv["sections"]:
-        flow.append(Paragraph(escape(s["title"]), st["head"]))
+    french = cv.get("lang", "fr") == "fr"
+
+    def heading(title):
+        flow.append(Paragraph(escape(title), st["head"]))
         flow.append(HRFlowable(width="100%", thickness=0.8, color=ACCENT, spaceBefore=1, spaceAfter=3 * scale))
+
+    if cv.get("profile"):
+        heading("Profil" if french else "Profile")
+        flow.append(Paragraph(escape(cv["profile"]), st["body"]))
+    colon = "\u00a0:" if french else ":"
+    for s in cv["sections"]:
+        heading(s["title"])
         for i, e in enumerate(s.get("entries", [])):
             if i:
                 flow.append(Spacer(1, 3.5 * scale))
@@ -135,9 +140,10 @@ def check_characters(cv):
 
 def build(cv, out):
     check_characters(cv)
-    for step in range(160, 75, -5):  # roomiest spacing that still fits one page
+    for step in range(200, 75, -5):  # roomiest spacing that still fits one page
         doc, data = render(cv, step / 100)
         if doc.page == 1:
+            doc.scale = step / 100
             break
     else:
         sys.exit(f"{doc.page} pages even with tight spacing - cut content (nothing written)")
@@ -151,4 +157,10 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     with open(sys.argv[1], encoding="utf-8-sig") as f:
         result = build(json.load(f), sys.argv[2])
-    print(f"{sys.argv[2]}: 1 page, {result.fill:.0%} filled")
+    print(f"{sys.argv[2]}: 1 page, {result.fill:.0%} filled, spacing x{result.scale:.2f}")
+    if result.fill < 0.9:
+        print("LAYOUT: TOO EMPTY - add relevant content the student confirmed")
+    elif result.scale < 0.95:
+        print("LAYOUT: CRAMPED - cut or shorten the least relevant content")
+    else:
+        print("LAYOUT: OK")
