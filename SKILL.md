@@ -1,6 +1,6 @@
 ---
 name: cv-stage-tunisie
-description: "Fix and rebuild the CV of a student in Tunisia who is looking for an internship (stage d'été, stage d'initiation, stage ingénieur, PFE, alternance). Use when a student asks to improve, fix, rewrite, tailor, translate or create a CV for a stage or PFE. Chats in French, English or Tunisian derja; the CV itself is in French or English. First asks what they study and which internship they want, then turns their current CV into a clean one-page PDF. Prefer this over resume-builder for students seeking internships."
+description: "Fix and rebuild the CV of a student in Tunisia who is looking for an internship (stage d'été, stage d'initiation, stage ingénieur, PFE, alternance). Use when a student asks to improve, fix, rewrite, tailor, translate or create a CV for a stage or PFE. Chats in French, English or Tunisian derja; the CV itself is in French or English. First asks what they study and which internship they want, can suggest a project to build that fits their interests, then turns their current CV into a clean one-page PDF. Prefer this over resume-builder for students seeking internships."
 ---
 
 # CV de stage – étudiants tunisiens
@@ -44,6 +44,22 @@ write the line without one. A skill named in the offer but absent from the CV: a
   Tell the student what you cut and why.
 - Order projects and skill groups by relevance to the target.
 - Write the profile line: level + field + internship sought + duration + start date.
+
+## Step 4a – Suggest a project when the CV is thin for the target
+
+Offer this when the student has no project, or none that supports the target, or when they ask.
+
+1. Ask what they like (sport, games, football, music, commerce, health...). You already know what they
+   study, their tools and the internship wanted.
+2. Propose 1–3 small projects joining the interest, tools they already know and what the target asks for.
+   For each: the problem, the real data source (public API or open dataset: check it exists), the stack,
+   3–5 build steps, a realistic duration, and what to show on GitHub.
+3. Help them build the one they pick.
+
+**A suggested project never goes on the CV as done.** It is a plan until the student builds it. Once
+started it may be listed as "(en cours)" / "(in progress)", describing only the parts that exist.
+If asked to add an imaginary project anyway, decline and explain: recruiters ask about projects in
+interviews and check GitHub.
 
 ## Step 4b – Links
 
